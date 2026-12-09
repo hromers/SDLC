@@ -1,0 +1,33 @@
+@startuml
+!pragma layout smetana
+top to bottom direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam packageStyle rectangle
+skinparam usecaseBackgroundColor #F2F5FA
+skinparam noteBackgroundColor #FFF7D6
+skinparam noteBorderColor #89764E
+title Диаграмма прецедентов
+
+actor "Пользователь" as User
+note bottom of User
+  Вводит параметры
+  и просматривает результат.
+end note
+
+rectangle "Идеальное похудение" {
+  usecase "UC-01\nВвести параметры" as Input
+  usecase "UC-02\nРассчитать пульс" as Calculate
+  usecase "UC-03\nПроверить параметры" as Validate
+  usecase "UC-04\nОтменить ввод" as Cancel
+}
+
+User -right- Input
+User -right- Calculate
+Calculate .right.> Validate : <<include>>
+Calculate .up.> Input : <<extend>>
+Cancel .left.> Input : <<extend>>
+
+note "Условия расширения UC-01\nUC-02 — нажата кнопка «Рассчитать».\nUC-04 — нажата «Отмена» или закрыта форма." as Conditions
+Input .down. Conditions
+@enduml

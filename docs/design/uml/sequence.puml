@@ -1,0 +1,65 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam participantBackgroundColor #F2F5FA
+skinparam sequenceLifeLineBackgroundColor #F2F5FA
+hide footbox
+skinparam style strictuml
+mainframe sd Расчёт пульса
+autonumber
+title Диаграмма последовательности «Расчёт пульса» (UC-02)
+
+actor Пользователь as User
+participant ":MainView" as View
+participant ":InputDialog" as Dialog
+participant ":FatLossController" as Controller
+participant ":FatLossModel" as Model
+
+User -> View : Нажать «Ввод данных» в главном окне
+activate View
+create Dialog
+View -> Dialog : <<create>>
+activate Dialog
+Dialog -> Model : Прочитать принятые параметры
+activate Model
+Model --> Dialog : Параметры сеанса
+deactivate Model
+Dialog --> View : Форма создана
+deactivate Dialog
+View -> Dialog : setVisible(true)
+activate Dialog
+
+loop до успешного расчёта или отмены
+  User -> Dialog : Ввести параметры\nи нажать «Рассчитать»
+  Dialog -> Controller : processInput(возраст, пульс, тренажёр)
+  activate Controller
+  Controller -> Controller : Проверить параметры (UC-03)
+  alt параметры верны
+    Controller -> Model : calculateAndSave()
+    activate Model
+    Model -> View : propertyChange(\ncalculationResult)
+    activate View
+    View -> View : Обновить результат и шкалу
+    View --> Model : Обновление завершено
+    deactivate View
+    Model --> Controller : Расчёт завершён
+    deactivate Model
+  else параметры неверны
+    note right of Controller : NumberFormatException
+  end
+  Controller --> Dialog : Завершение или исключение
+  deactivate Controller
+  opt параметры неверны
+    Dialog -> User : Показать причину ошибки
+    User --> Dialog : Закрыть сообщение
+  end
+end
+
+opt отмена ввода
+  User -> Dialog : «Отмена» / закрытие формы
+end
+Dialog -> Dialog : dispose()
+Dialog --> View : Выход из setVisible()
+destroy Dialog
+deactivate View
+@enduml

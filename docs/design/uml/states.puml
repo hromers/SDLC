@@ -1,0 +1,26 @@
+@startuml
+!pragma layout smetana
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam stateBackgroundColor #F2F5FA
+title Диаграмма состояний пользовательского сеанса
+
+state "Ожидание первого расчёта" as Waiting
+state "Результат показан" as Result
+state "Редактирование формы" as Editing
+state "Сообщение об ошибке" as Error
+state Cancel <<choice>>
+
+[*] --> Waiting
+hide empty description
+Waiting -down-> Editing : «Ввод данных»
+Result -down-> Editing : «Ввод данных»
+Editing -right-> Error : неверный ввод
+Error -left-> Editing : закрыть сообщение
+Editing --> Result : успешный расчёт
+Editing -down-> Cancel : «Отмена» / закрытие формы
+Cancel --> Waiting : [результата нет]
+Cancel --> Result : [есть принятый результат]
+Waiting --> [*] : закрыть приложение
+Result --> [*] : закрыть приложение
+@enduml

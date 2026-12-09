@@ -36,3 +36,12 @@ java -cp out Main
 - [Проект изменений SRS](srs/lab4-changes.md), [теория для защиты](docs/lab4-defense.md).
 
 Документы различают существующий код и предложенные функции. Учебный сценарий не является свидетельством переговоров с реальным заказчиком.
+
+## Диаграммы ЛР5
+
+| Диаграмма | Просмотр | Для сдачи | Исходник |
+| --- | --- | --- | --- |
+| Прецедентов | [SVG](docs/design/uml/use-cases.svg) | [PDF](docs/design/uml/use-cases.pdf) | [PlantUML](docs/design/uml/use-cases.puml) |
+| Активности | [SVG](docs/design/uml/activity.svg) | [PDF](docs/design/uml/activity.pdf) | [PlantUML](docs/design/uml/activity.puml) |
+| Состояний | [SVG](docs/design/uml/states.svg) | [PDF](docs/design/uml/states.pdf) | [PlantUML](docs/design/uml/states.puml) |
+| Последовательности | [SVG](docs/design/uml/sequence.svg) | [PDF](docs/design/uml/sequence.pdf) | [PlantUML](docs/design/uml/sequence.puml) |
