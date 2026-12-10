@@ -11,15 +11,17 @@ public class FatLossModel {
     private final PropertyChangeSupport support = new PropertyChangeSupport(this);
 
     public enum Equipment {
-        BIKE("Велотренажер"),
-        STEP("Степ-тренажер"),
-        ROWING("Гребной тренажер"),
-        ELLIPTICAL("Эллипсоид");
+        BIKE("Велотренажер", 0),
+        STEP("Степ-тренажер", 1),
+        ROWING("Гребной тренажер", 2),
+        ELLIPTICAL("Эллипсоид", 3);
 
         private final String name;
+        private final int intensityAdjustmentPoints;
 
-        Equipment(String name) {
+        Equipment(String name, int intensityAdjustmentPoints) {
             this.name = name;
+            this.intensityAdjustmentPoints = intensityAdjustmentPoints;
         }
 
         @Override
@@ -39,8 +41,9 @@ public class FatLossModel {
 
         int maximumPulse = 220 - age;
         int reserve = maximumPulse - restingPulse;
-        startPulse = (int) Math.round(restingPulse + reserve * 0.50);
-        targetPulse = (int) Math.round(restingPulse + reserve * 0.70);
+        int adjustment = equipment.intensityAdjustmentPoints;
+        startPulse = (int) Math.round(restingPulse + reserve * (50 + adjustment) / 100.0);
+        targetPulse = (int) Math.round(restingPulse + reserve * (70 + adjustment) / 100.0);
 
         support.firePropertyChange(
             "calculationResult",

@@ -1,0 +1,17 @@
+@startuml
+!pragma layout smetana
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+node "Рабочая станция пользователя" <<device>> {
+  node "Настольная ОС с графической средой" <<executionEnvironment>> {
+    node "JVM 21 · процесс приложения" <<executionEnvironment>> {
+      artifact "Классы приложения (out/*.class)\nMain.class — точка входа\nMainView.class, InputDialog.class\nPulseRangeScale*.class\nFatLossController.class, FatLossModel*.class" as App
+      artifact "Модули среды Java\njava.desktop, java.datatransfer" as Jdk
+      App ..> Jdk : «use»
+    }
+    component "Системный буфер обмена" as Clipboard
+    Jdk ..> Clipboard : локальный вызов ОС
+  }
+}
+@enduml

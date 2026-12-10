@@ -1,0 +1,56 @@
+@startuml
+!pragma layout smetana
+skinparam monochrome true
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontName Arial
+skinparam nodesep 42
+hide circle
+hide empty members
+class Main {
+  {static} + main(args: String[]): void
+}
+interface PropertyChangeListener <<interface>> {
+  + propertyChange(e: PropertyChangeEvent): void
+}
+class MainView {
+  - copy: JButton
+  - copyResult(): void
+  + propertyChange(e: PropertyChangeEvent): void
+}
+class PulseRangeScale {
+  - calculated: boolean
+  ~ setRange(startPulse: int, targetPulse: int): void
+}
+class InputDialog {
+  - age: JTextField
+  - pulse: JTextField
+  - submit(controller: FatLossController): void
+}
+class FatLossController {
+  + processInput(String, String, Equipment): void
+}
+class FatLossModel {
+  - lastAge: int
+  - lastRestingPulse: int
+  - startPulse: int
+  - targetPulse: int
+  + calculateAndSave(int, int, Equipment): void
+}
+enum Equipment <<enumeration>> {
+  BIKE
+  STEP
+  ROWING
+  ELLIPTICAL
+}
+Main ..> MainView : «create»
+MainView .up.|> PropertyChangeListener
+MainView "1" *-- "1" PulseRangeScale
+MainView ..> InputDialog : «create»
+MainView --> "1" FatLossController
+MainView --> "1" FatLossModel
+InputDialog ..> FatLossController : ввод
+InputDialog ..> FatLossModel : подстановка
+FatLossController --> "1" FatLossModel
+FatLossModel --> "1" Equipment : lastEquipment
+@enduml
