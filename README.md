@@ -50,6 +50,8 @@ java -cp out Main
 
 [Отчёт DOCX](docs/lab6/ЛР6.docx) · [Отчёт PDF](docs/lab6/ЛР6.pdf) · [SDD](sdd/sdd-template.md) · [ADR-0006](adr/0006-static-structure.md)
 
+SVG содержит редактируемый макет с ручным размещением блоков и линий; из него подготовлены отдельные листы PDF и рисунки в отчёте. PlantUML описывает те же элементы и связи с автоматической компоновкой.
+
 | Диаграмма | Просмотр | Для сдачи | Исходник |
 |---|---|---|---|
 | Классов | [SVG](docs/design/uml/classes.svg) | [PDF](docs/design/uml/classes.pdf) | [PlantUML](docs/design/uml/classes.puml) |

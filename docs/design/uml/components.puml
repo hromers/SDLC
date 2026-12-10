@@ -4,23 +4,13 @@ skinparam monochrome true
 skinparam shadowing false
 skinparam defaultFontName Arial
 skinparam componentStyle uml2
-  component "Представление\nMainView, InputDialog, PulseRangeScale" as UI
-  component "Проверка ввода\nFatLossController" as Control
-  component "Расчёт и состояние сеанса\nFatLossModel, Equipment" as Model
-  interface "Приём ввода" as Input
-  interface "Расчёт" as Calc
-  interface "Чтение снимка" as State
-  interface "PropertyChangeListener" as Events
-  UI ..> Input
-  Input -- Control
-  Control ..> Calc
-  Calc -- Model
-  UI ..> State
-  State -- Model
-  Model ..> Events : уведомление
-  Events -- UI
-interface "Запись текста" as Copy
+component "Представление\nMainView, InputDialog, PulseRangeScale" as UI
+component "Проверка ввода\nFatLossController" as Control
+component "Расчёт и состояние сеанса\nFatLossModel, Equipment" as Model
 component "Буфер обмена ОС" as OS <<external>>
-UI ..> Copy : через AWT
-Copy -- OS
+UI -(0- Control : Приём ввода
+Control -(0- Model : Расчёт
+UI -(0- Model : Чтение снимка
+UI -0)- Model : PropertyChangeListener
+UI -(0- OS : Запись текста через AWT
 @enduml
